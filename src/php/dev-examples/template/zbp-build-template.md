@@ -1,6 +1,6 @@
 ---
 title: Z-BlogPHP 模板重建流程扩展案例
-description: 通过 Z-BlogPHP 的 Filter_Plugin_Zbp_BuildTemplate 接口在重建模板前批量修改全部模板源码，实现占位符替换等全局处理的完整插件案例。
+description: 通过 Z-BlogPHP 的 Filter_Plugin_Zbp_BuildTemplate 接口修改模板源码或添加新模板，以实现对实际输出结果的定制和扩展。
 keywords:
   - Z-BlogPHP
   - Filter_Plugin_Zbp_BuildTemplate
@@ -21,7 +21,7 @@ keywords:
 
 ## 完整案例
 
-下例在模板重建时把所有模板源码中的 `{#demo_footer#}` 占位符替换为固定内容，实现不改主题文件即可注入的公共页脚：
+下例演示如何通过模板重建钩子注入新模板，替换模板占位符，以及在现有模板中插入额外资源和内容。
 
 ```php
 <?php
@@ -36,6 +36,13 @@ function ActivePlugin_demoAPP()
 function demoAPP_Zbp_BuildTemplate(&$templates)
 {
     // $templates 是未编译模板源码数组：模板名 => 源码
+    // 下边示例可按需组合使用
+
+    // 增加新的模板项 demo-item，实际可在插件内提供 demoAPP/tpl/demo-item.{html,php} 文件并读取使用
+    // 模板名以插件标识开头，避免与主题或其他插件冲突
+    $templates['demoAPP_demo-item'] = '<p class="demo-item">{$item.name}</p>';
+
+    // 替换模板中的占位符 {#demo_footer#} 为固定内容
     foreach ($templates as $name => $content) {
         if (strpos($content, '{#demo_footer#}') !== false) {
             $templates[$name] = str_replace(
@@ -45,10 +52,31 @@ function demoAPP_Zbp_BuildTemplate(&$templates)
             );
         }
     }
+
+    // 前台引入 CSS 和 JS 资源，这里要用单引号防止模板变量被解析
+    $templates['header'] = str_replace('{$header}', '{$header}<link rel="stylesheet" href="/plugin/demoAPP/style.css">', $templates['header']);
+    $templates['footer'] = str_replace('{$footer}', '{$footer}<script src="/plugin/demoAPP/script.js"></script>', $templates['footer']);
+
+    // 在文章内容前插入前置固定内容
+    $preContent = '<div class="before-content">前置内容</div>';
+    foreach (['post-page', 'post-single'] as $name) {
+        $templates[$name] = str_replace('{$article.Content}', $preContent . '{$article.Content}', $templates[$name]);
+    }
+}
+
+// 渲染 demo-item 模板的辅助函数，传入条目对象 $item，返回渲染后的 HTML 字符串
+function demoAPP_RenderItem($item)
+{
+    global $zbp;
+
+    $zbp->template->SetTags('item', $item);
+    return $zbp->template->Output('demoAPP_demo-item');
 }
 ```
 
-在主题模板文件中写入 `{#demo_footer#}` 后重建模板，前台对应位置即输出替换后的内容。
+一些固定内容可以通过这个接口直接注入到模板中，本身也是一种缓存机制，避免每次访问都重复生成相同的 HTML。
+
+可配合 `$zbp->template->Output('模板名')` 直接拿到渲染后的 HTML 内容供后续使用，可避免直接在 PHP 中大段拼接 HTML 代码。
 
 ## 注意事项
 
