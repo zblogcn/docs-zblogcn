@@ -7,6 +7,10 @@ description: 汇总 Z-BlogPHP 应用开发中的注意事项与常见问题，�
 
 本篇汇总 Z-BlogPHP 应用开发中的注意事项与常见问题，包括开发模式、CSRF 验证、命名规范与打包排除等实践要点。
 
+> 当前 faq 页对应的 markdown 直链：[https://docs.zblogcn.com/php/dev-faq.md](https://docs.zblogcn.com/php/dev-faq.md "Z-BlogPHP 常见问题（应用开发）")
+>
+> 可直接复制给 AI 自审使用；
+
 ## 注意事项速查表
 
 1. **开发模式下不报错很重要：「[启用开发模式](/php/dev-start#开发模式 "启用开发者模式")」；**
