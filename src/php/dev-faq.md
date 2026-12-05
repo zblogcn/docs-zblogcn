@@ -52,6 +52,7 @@ description: 汇总 Z-BlogPHP 应用开发中的注意事项与常见问题，�
 23.  在保存配置执行后，强烈建议用`$zbp->SetHint('good'); Redirect('./main.php');`而不是`$zbp->ShowHint('good');`；
 24.  使用 PHP 的 `Herdoc` 语法拼接 HTML（包括 CSS 或 JavaScript）；「参考：[PHP: String 字符串 - Manual](https://www.php.net/manual/zh/language.types.string.php#language.types.string.syntax.heredoc "PHP: String 字符串 - Manual")」
      - 过于复杂或需要逻辑判断处理的，使用模板机制；「参考：[模板接口示例](/php/dev-examples/template/zbp-build-template)」；
+     - 不得零散使用 `echo` `.` `.=` ，使用 Heredoc 或模板处理后一并输出；
 
 
 ## 程序员的自我修养
