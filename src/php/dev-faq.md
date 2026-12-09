@@ -54,6 +54,8 @@ description: 汇总 Z-BlogPHP 应用开发中的注意事项与常见问题，�
      - 过于复杂或需要逻辑判断处理的，使用模板机制；「参考：[模板接口示例](/php/dev-examples/template/zbp-build-template)」；
      - 不得零散使用 `echo` `.` `.=` ，使用 Heredoc 或模板处理后一并输出；
 
+<!-- https://docs.zblogcn.com/php/dev-examples/template/zbp-build-template.md -->
+
 
 ## 程序员的自我修养
 
