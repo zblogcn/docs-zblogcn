@@ -39,8 +39,15 @@ function demoAPP_Zbp_BuildTemplate(&$templates)
     // 下边示例可按需组合使用
 
     // 增加新的模板项 demo-item，实际可在插件内提供 demoAPP/tpl/demo-item.{html,php} 文件并读取使用
-    // 模板名以插件标识开头，避免与主题或其他插件冲突
+    // 模板名以插件标识开头，避免与主题或其他插件冲突，模板内引用 {template:demoAPP_demo-item}
     $templates['demoAPP_demo-item'] = '<p class="demo-item">{$item.name}</p>';
+
+    // 对于主题，template 内的文件会自动加载为模板，但是可以扩展使用，且不用额外加前缀
+    // m-foo.php 模板文件为真实模板，前台实际使用 {template:n-foo} 来引用渲染后的内容
+    $templates['n-foo'] = ""; // 防止模板不存在时报错，先初始化为空字符串
+    if ($zbp->template->HasTemplate('m-foo')) {
+        $templates['n-foo'] = $zbp->template->Output('m-foo'); // 实际应该如 demoAPP_RenderItem 一样，通过辅助函数渲染后返回
+    }
 
     // 替换模板中的占位符 {#demo_footer#} 为固定内容
     foreach ($templates as $name => $content) {
