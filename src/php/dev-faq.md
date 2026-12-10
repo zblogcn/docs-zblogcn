@@ -34,7 +34,7 @@ description: 汇总 Z-BlogPHP 应用开发中的注意事项与常见问题，�
 15. 要考虑用户站点上可能并没有你写死的数据调用；
 16. 除版权标识及注释外，不要在模板内写死各种和你有强关联的东西；
 17. 主题内「Z-Blog 版权标识」最速调用：`Powered By {$zblogphphtml}`；
-18. `CSS`和`JavaScript`应尽可能采取外部引用而不是写在`HTML`内，`style=""`属性同理；
+18. `CSS`和`JavaScript`应尽可能采取外部引用而不是写在`HTML`或`PHP`内，`style=""`属性同理；
 19. 按新规范写代码：
      - 比如放弃 `var` 关键字，使用 `let` 或 `const`；
      - `link:css`、`script:js` 弃用非必要属性；
@@ -50,9 +50,9 @@ description: 汇总 Z-BlogPHP 应用开发中的注意事项与常见问题，�
 22.  前台「站内链接」默认当前页打开；
      - 仅限「关于」「后台管理/登录」等少数情形可以例外；
 23.  在保存配置执行后，强烈建议用`$zbp->SetHint('good'); Redirect('./main.php');`而不是`$zbp->ShowHint('good');`；
-24.  使用 PHP 的 `Herdoc` 语法拼接 HTML（包括 CSS 或 JavaScript）；「参考：[PHP: String 字符串 - Manual](https://www.php.net/manual/zh/language.types.string.php#language.types.string.syntax.heredoc "PHP: String 字符串 - Manual")」
+24.  使用 PHP 的 `Heredoc` 语法拼接 HTML（包括 CSS 或 JavaScript）；「参考：[PHP: String 字符串 - Manual](https://www.php.net/manual/zh/language.types.string.php#language.types.string.syntax.heredoc "PHP: String 字符串 - Manual")」
      - 过于复杂或需要逻辑判断处理的，使用模板机制；「参考：[模板接口示例](https://docs.zblogcn.com/php/dev-examples/template/zbp-build-template) 」；<!-- 使用完整链接方便复制 -->
-     - 不得零散使用 `echo` `.` `.=` ，使用 Heredoc 或模板处理后一并输出；
+     - 不得零散使用 `echo` `.` `.=` ，以及零散的 `Heredoc` 也是一种零散；
 
 ## 程序员的自我修养
 
